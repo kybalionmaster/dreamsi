@@ -378,6 +378,23 @@ html[lang="ar"] .fab-menu,html[dir="rtl"] .fab-menu{right:auto;left:16px}
 .al-pager .al-page-arrow[aria-disabled="true"]{color:#aeb4bf;pointer-events:none}
 @media(max-width:560px){.al-pager{gap:clamp(12px,3vw,20px);font-size:15px;padding:14px 4px}.al-pager a{min-width:10px}}.al-wrap-cell{white-space:normal!important;overflow-wrap:anywhere;word-break:break-word;max-width:190px;line-height:1.5}.al-phone-cell{white-space:normal!important;overflow-wrap:anywhere;word-break:break-word;max-width:145px;line-height:1.5}
 @media(max-width:600px){.al-modal-grid{grid-template-columns:1fr}.al-field.full{grid-column:auto}.al-qr{align-items:flex-start}.al-qr img{width:82px;height:110px}}
+
+.opportunity-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.opportunity-buttons .ar-chip{min-height:42px;padding:10px 17px;font-size:14px}
+
+.opportunity-subpage{margin-top:14px;background:#fff;border:1px solid #dce4f0;border-radius:14px;padding:18px;min-height:420px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.opportunity-subhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #edf1f7;padding-bottom:14px;margin-bottom:16px}
+.opportunity-subhead h3{margin:0;font-size:18px;color:#14213d}
+.opportunity-image-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opportunity-image-tools button,.opportunity-image-tools label,.opportunity-back{border:1px solid #cbd7e8;background:#fff;color:#1e40af;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px}
+.opportunity-image-tools label{background:#2563eb;color:#fff;border-color:#2563eb}
+.opportunity-image-tools input{display:none}
+.opportunity-image-stage{min-height:300px;display:flex;align-items:center;justify-content:center;padding:18px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;overflow:hidden}
+.opportunity-image-stage img{display:block;max-width:100%;max-height:68vh;object-fit:contain;border-radius:8px}
+.opportunity-image-placeholder{text-align:center;color:#94a3b8;line-height:1.8}
+.opportunity-image-placeholder .big{font-size:44px;display:block;margin-bottom:8px}
+.opportunity-image-note{font-size:12px;color:#94a3b8;margin-top:10px}
+@media(max-width:600px){.opportunity-subpage{padding:12px}.opportunity-image-stage{min-height:220px;padding:8px}.opportunity-subhead h3{font-size:16px}}
 </style>
 </head>
 <body>
@@ -387,6 +404,9 @@ html[lang="ar"] .fab-menu,html[dir="rtl"] .fab-menu{right:auto;left:16px}
     <div class="logo"><span>显</span><span data-i18n="brand">梦想显化器</span></div>
     <div class="menu-item active" data-view="home" data-i18n="menu.home">🏠 首页</div>
     <div class="menu-item" data-view="arsenal" data-i18n="menu.arsenal">🛡 企业兵器库</div>
+    <div class="menu-item" data-view="world-opportunities" data-i18n="menu.worldOpp">🌍 天下商机中心</div>
+    <div class="menu-item" data-view="heaven-opportunities" data-i18n="menu.heavenOpp">☁️ 天上商机中心</div>
+    <div class="menu-item" data-view="beyond-fairy" data-i18n="menu.beyondFairy">✨ 天外飞仙</div>
     <div class="menu-item" data-view="kybalion" data-i18n="menu.kybalion">📖 宇宙法则指引</div>
     <div class="menu-item" data-view="sicase" data-i18n="menu.sicase">✨ SI 成功场景</div>
     <div class="menu-item" data-view="focus" data-i18n="menu.focus">🎯 当前显化中心</div>
@@ -612,6 +632,43 @@ html[lang="ar"] .fab-menu,html[dir="rtl"] .fab-menu{right:auto;left:16px}
         <div class="pager" id="pulse-pager"></div>
       </div>
       <div class="view" id="view-arsenal"><div class="ar-tabs" id="ar-tabs"></div><div id="ar-body"></div></div>
+
+      <div class="view" id="view-world-opportunities">
+        <div class="view-header"><h2 data-i18n="worldOpp.title">🌍 天下商机中心</h2></div>
+        <div class="ar-tabs opportunity-buttons">
+          <button class="ar-chip" type="button" data-i18n="worldOpp.b0" onclick="openOpportunityPage('worldOpp',0)">Block Storm-风控</button>
+          <button class="ar-chip" type="button" data-i18n="worldOpp.b1" onclick="openOpportunityPage('worldOpp',1)">做好蜂鸟众包</button>
+          <button class="ar-chip" type="button" data-i18n="worldOpp.b2" onclick="openOpportunityPage('worldOpp',2)">做好精准教培</button>
+          <button class="ar-chip" type="button" data-i18n="worldOpp.b3" onclick="openOpportunityPage('worldOpp',3)">做好兑换联盟</button>
+          <button class="ar-chip" type="button" data-i18n="worldOpp.b4" onclick="openOpportunityPage('worldOpp',4)">做好DY截流</button>
+          <button class="ar-chip" type="button" data-i18n="worldOpp.b5" onclick="openOpportunityPage('worldOpp',5)">做好零工现金流</button>
+        </div>
+        <div id="worldOpp-subpage" class="opportunity-subpage" hidden></div>
+      </div>
+      <div class="view" id="view-heaven-opportunities">
+        <div class="view-header"><h2 data-i18n="heavenOpp.title">☁️ 天上商机中心</h2></div>
+        <div class="ar-tabs opportunity-buttons">
+          <button class="ar-chip" type="button" data-i18n="heavenOpp.b0" onclick="openOpportunityPage('heavenOpp',0)">锚定源头造物主</button>
+          <button class="ar-chip" type="button" data-i18n="heavenOpp.b1" onclick="openOpportunityPage('heavenOpp',1)">与大能者为伍-Make it Easy</button>
+          <button class="ar-chip" type="button" data-i18n="heavenOpp.b2" onclick="openOpportunityPage('heavenOpp',2)">渡人成仙</button>
+          <button class="ar-chip" type="button" data-i18n="heavenOpp.b3" onclick="openOpportunityPage('heavenOpp',3)">心像-目标-预算-计划-手段</button>
+          <button class="ar-chip" type="button" data-i18n="heavenOpp.b4" onclick="openOpportunityPage('heavenOpp',4)">长寿-卡牌、神药和金币</button>
+          <button class="ar-chip" type="button" data-i18n="heavenOpp.b5" onclick="openOpportunityPage('heavenOpp',5)">FE-书、卡牌、团队和社群</button>
+        </div>
+        <div id="heavenOpp-subpage" class="opportunity-subpage" hidden></div>
+      </div>
+      <div class="view" id="view-beyond-fairy">
+        <div class="view-header"><h2 data-i18n="beyondFairy.title">✨ 天外飞仙</h2></div>
+        <div class="ar-tabs opportunity-buttons">
+          <button class="ar-chip" type="button" data-i18n="beyondFairy.b0" onclick="openOpportunityPage('beyondFairy',0)">Kybalion卡牌</button>
+          <button class="ar-chip" type="button" data-i18n="beyondFairy.b1" onclick="openOpportunityPage('beyondFairy',1)">黑暗力量霸占地球的方法</button>
+          <button class="ar-chip" type="button" data-i18n="beyondFairy.b2" onclick="openOpportunityPage('beyondFairy',2)">Q圣经</button>
+          <button class="ar-chip" type="button" data-i18n="beyondFairy.b3" onclick="openOpportunityPage('beyondFairy',3)">5D地球</button>
+          <button class="ar-chip" type="button" data-i18n="beyondFairy.b4" onclick="openOpportunityPage('beyondFairy',4)">永生圣杯</button>
+          <button class="ar-chip" type="button" data-i18n="beyondFairy.b5" onclick="openOpportunityPage('beyondFairy',5)">自由能源圣杯</button>
+        </div>
+        <div id="beyondFairy-subpage" class="opportunity-subpage" hidden></div>
+      </div>
       <div class="view" id="view-coop">
         <div class="view-header"><h2 data-i18n="menu.coop">🤝 商务合作</h2></div>
         <div class="card"><div class="card-content">
@@ -781,7 +838,10 @@ heroConfig:{title:'精英配置中心'},
 qgenConfig:{title:'问卷配置中心'},
 caseConfig:{title:'SI成功场景配置中心'},
   brand:'梦想显化器',
-  menu:{home:'🏠 首页',kybalion:'📖 宇宙法则指引',focus:'🎯 当前显化中心',team:'👥 我的超级团队',jinzhu:'💰 金主需求中心',dashi:'🤖 超级智能中心',sicase:'✨ SI 成功场景',hero:'⭐ 超级精英中心',qgen:'📋 问卷生成中心',diagnosis:'🔎 需求诊断中心',inbox:'⚡ 脉冲互动中心',coop:'🤝 商务合作',categories:'🗂 大分类小分类',coopList:'🏢 商务合作中心',users:'👤 用户管理'},
+  menu:{home:'🏠 首页',kybalion:'📖 宇宙法则指引',focus:'🎯 当前显化中心',team:'👥 我的超级团队',jinzhu:'💰 金主需求中心',dashi:'🤖 超级智能中心',sicase:'✨ SI 成功场景',hero:'⭐ 超级精英中心',qgen:'📋 问卷生成中心',diagnosis:'🔎 需求诊断中心',inbox:'⚡ 脉冲互动中心',coop:'🤝 商务合作',categories:'🗂 大分类小分类',coopList:'🏢 商务合作中心',users:'👤 用户管理',worldOpp:'🌍 天下商机中心',heavenOpp:'☁️ 天上商机中心',beyondFairy:'✨ 天外飞仙'},
+  worldOpp:{title:'🌍 天下商机中心',b0:'Block Storm-风控',b1:'做好蜂鸟众包',b2:'做好精准教培',b3:'做好兑换联盟',b4:'做好DY截流',b5:'做好零工现金流'},
+  heavenOpp:{title:'☁️ 天上商机中心',b0:'锚定源头造物主',b1:'与大能者为伍-Make it Easy',b2:'渡人成仙',b3:'心像-目标-预算-计划-手段',b4:'长寿-卡牌、神药和金币',b5:'FE-书、卡牌、团队和社群'},
+  beyondFairy:{title:'✨ 天外飞仙',b0:'Kybalion卡牌',b1:'黑暗力量霸占地球的方法',b2:'Q圣经',b3:'5D地球',b4:'永生圣杯',b5:'自由能源圣杯'},
   home:{siTools:'超级智能工具',allCats:'全部工具大分类'},
   kyb:{footnote:'宇宙法则：<a href="http://www.kybalion.org/" target="_blank" rel="noopener">www.kybalion.org</a>',tip1:'1. 宇宙法则指引方向',tip2:'2. 超级智能零成本自动化执行',tip3:'3. 诊断问卷找出问题',tip4:'4. 自动组合超级精英团队',tip5:'5. 自动把客户送到企业怀抱'},
   btn:{login:'登录',register:'注册',logout:'退出',submit:'提交',send:'发送',save:'保存',cancel:'取消',edit:'编辑',del:'删除',visit:'Visit',createTeam:'+ 创建团队',postDemand:'+ 发布需求',postTool:'+ 发布工具',postHero:'+ 发布精英',postCase:'+ 发布场景',newSurvey:'+ 新建问卷',addMajor:'+ 新增大分类',viewAllTeams:'查看全部团队',preview:'预览',publish:'发布',addSection:'+ 添加分区',addQuestion:'+ 添加题目',reply:'回复',findClient:'找金主',addLink:'+ 添加链接',viewDetail:'查看详情',sendToTeams:'发送给所有团队',pullToTeam:'拉入团队',bundle:'全家桶',superBundle:'超级全家桶',pulse:'脉冲',join:'加入',disband:'解散',setFocus:'设为当前显化',ok:'确定',addPain:'+ 添加',verify:'验证',addSkill:'+ 添加技能',copyFrom:'复制他人再改',addPiece:'+ 添加拼图',addChecklist:'+ 添加清单项'},
@@ -837,7 +897,10 @@ tip:{
  qgenConfig:{title:'Survey Config Center'},
 caseConfig:{title:'SI Case Config Center'},
   brand:'Dream Manifestor',
-  menu:{home:'🏠 Home',kybalion:'📖 Cosmic Laws',focus:'🎯 Focus',team:'👥 My Team',jinzhu:'💰 Demands',dashi:'🤖 Super SI',sicase:'✨ SI Success',hero:'⭐ Elites',qgen:'📋 Surveys',diagnosis:'🔎 Diagnosis',inbox:'⚡ Pulse',coop:'🤝 Coop',categories:'🗂 Categories',coopList:'🏢 Coop Center',users:'👤 Users'},
+  menu:{home:'🏠 Home',kybalion:'📖 Cosmic Laws',focus:'🎯 Focus',team:'👥 My Team',jinzhu:'💰 Demands',dashi:'🤖 Super SI',sicase:'✨ SI Success',hero:'⭐ Elites',qgen:'📋 Surveys',diagnosis:'🔎 Diagnosis',inbox:'⚡ Pulse',coop:'🤝 Coop',categories:'🗂 Categories',coopList:'🏢 Coop Center',users:'👤 Users',worldOpp:'🌍 World Opportunities',heavenOpp:'☁️ Heavenly Opportunities',beyondFairy:'✨ Beyond the Ordinary'},
+  worldOpp:{title:'🌍 World Opportunities',b0:'Block Storm – Risk Control',b1:'Build Hummingbird Crowdsourcing',b2:'Build Precision Education',b3:'Build Exchange Alliance',b4:'Build DY Traffic Capture',b5:'Build Gig Cash Flow'},
+  heavenOpp:{title:'☁️ Heavenly Opportunities',b0:'Align with the Source Creator',b1:'Work with the Powerful – Make it Easy',b2:'Guide People to Ascend',b3:'Vision – Goals – Budget – Plan – Means',b4:'Longevity – Cards, Elixir and Coins',b5:'FE – Books, Cards, Team and Community'},
+  beyondFairy:{title:'✨ Beyond the Ordinary',b0:'Kybalion Cards',b1:'How Dark Forces Took Over Earth',b2:'Q Bible',b3:'5D Earth',b4:'Cup of Immortality',b5:'Cup of Free Energy'},
   home:{siTools:'SI Tools',allCats:'All categories'},
   kyb:{footnote:'Cosmic laws: <a href="http://www.kybalion.org/" target="_blank" rel="noopener">www.kybalion.org</a>',tip1:'1. Cosmic laws guide the direction',tip2:'2. Super SI zero-cost automation',tip3:'3. Diagnosis surveys find the problems',tip4:'4. Auto-assemble elite super teams',tip5:'5. Deliver clients into enterprise arms'},
   btn:{login:'Login',register:'Register',logout:'Logout',submit:'Submit',send:'Send',save:'Save',cancel:'Cancel',edit:'Edit',del:'Delete',visit:'Visit',createTeam:'+ Create team',postDemand:'+ Demand',postTool:'+ Tool',postHero:'+ Elite',postCase:'+ Case',newSurvey:'+ Survey',addMajor:'+ Category',viewAllTeams:'All teams',preview:'Preview',publish:'Publish',addSection:'+ Section',addQuestion:'+ Question',reply:'Reply',findClient:'Find client',addLink:'+ Link',viewDetail:'Details',sendToTeams:'Send to all teams',pullToTeam:'Pull into team',bundle:'Full Pack',superBundle:'Super Pack',pulse:'Pulse',join:'Join',disband:'Disband',setFocus:'Set focus',ok:'OK',addPain:'+ Add',verify:'Verify',addSkill:'+ Skill',copyFrom:'Copy from others',addPiece:'+ Puzzle piece',addChecklist:'+ Checklist item'},
@@ -864,7 +927,10 @@ caseConfig:{title:'SI Case Config Center'},
 /* ===== 德语 ===== */
 i18n.de={
   brand:'Traum-Manifestierer',
-  menu:{home:'🏠 Start',kybalion:'📖 Kosmische Gesetze',focus:'🎯 Aktuelles Manifestationszentrum',team:'👥 Mein Super-Team',jinzhu:'💰 Nachfrage',dashi:'🤖 Super-SI',sicase:'✨ SI-Erfolgsszenen',hero:'⭐ Eliten',qgen:'📋 Umfragen',diagnosis:'🔎 Diagnose',inbox:'⚡ Puls',coop:'🤝 Kooperation',categories:'🗂 Kategorien',coopList:'🏢 Kooperationszentrum',users:'👤 Benutzer'},
+  menu:{home:'🏠 Start',kybalion:'📖 Kosmische Gesetze',focus:'🎯 Aktuelles Manifestationszentrum',team:'👥 Mein Super-Team',jinzhu:'💰 Nachfrage',dashi:'🤖 Super-SI',sicase:'✨ SI-Erfolgsszenen',hero:'⭐ Eliten',qgen:'📋 Umfragen',diagnosis:'🔎 Diagnose',inbox:'⚡ Puls',coop:'🤝 Kooperation',categories:'🗂 Kategorien',coopList:'🏢 Kooperationszentrum',users:'👤 Benutzer',worldOpp:'🌍 Geschäftschancen der Welt',heavenOpp:'☁️ Himmlische Chancen',beyondFairy:'✨ Jenseits des Gewöhnlichen'},
+  worldOpp:{title:'🌍 Geschäftschancen der Welt',b0:'Block Storm – Risikokontrolle',b1:'Hummingbird-Crowdsourcing aufbauen',b2:'Präzise Bildung aufbauen',b3:'Austausch-Allianz aufbauen',b4:'DY-Kundenstrom gewinnen',b5:'Gig-Cashflow aufbauen'},
+  heavenOpp:{title:'☁️ Himmlische Chancen',b0:'Auf den Schöpfer an der Quelle ausrichten',b1:'Mit Mächtigen zusammenarbeiten – Make it Easy',b2:'Menschen zur Erleuchtung führen',b3:'Vision – Ziele – Budget – Plan – Mittel',b4:'Langlebigkeit – Karten, Elixier und Münzen',b5:'FE – Bücher, Karten, Team und Community'},
+  beyondFairy:{title:'✨ Jenseits des Gewöhnlichen',b0:'Kybalion-Karten',b1:'Wie dunkle Kräfte die Erde beherrschten',b2:'Q-Bibel',b3:'5D-Erde',b4:'Kelch der Unsterblichkeit',b5:'Kelch freier Energie'},
   home:{siTools:'SI-Werkzeuge',allCats:'Alle Kategorien'},
   kyb:{footnote:'Kosmische Gesetze: <a href="http://www.kybalion.org/" target="_blank" rel="noopener">www.kybalion.org</a>',tip1:'1. Kosmische Gesetze geben die Richtung',tip2:'2. Super-SI null-Kosten-Automatisierung',tip3:'3. Diagnose-Fragebögen finden Probleme',tip4:'4. Auto-Zusammenstellung Elite-Teams',tip5:'5. Kunden in Unternehmensarme liefern'},
   btn:{login:'Anmelden',register:'Registrieren',logout:'Abmelden',submit:'Senden',send:'Senden',save:'Speichern',cancel:'Abbrechen',edit:'Bearbeiten',del:'Löschen',visit:'Besuchen',createTeam:'+ Team erstellen',postDemand:'+ Nachfrage',postTool:'+ Werkzeug',postHero:'+ Elite',postCase:'+ Szene',newSurvey:'+ Umfrage',addMajor:'+ Kategorie',viewAllTeams:'Alle Teams',preview:'Vorschau',publish:'Veröffentlichen',addSection:'+ Abschnitt',addQuestion:'+ Frage',reply:'Antworten',findClient:'Kunde finden',addLink:'+ Link',viewDetail:'Details',sendToTeams:'An alle Teams senden',pullToTeam:'Ins Team holen',bundle:'Vollpaket',superBundle:'Super-Paket',pulse:'Puls',join:'Beitreten',disband:'Auflösen',setFocus:'Als Fokus setzen',ok:'OK',addPain:'+ Hinzufügen',verify:'Prüfen',addSkill:'+ Fähigkeit',copyFrom:'Von anderen kopieren',addPiece:'+ Puzzleteil',addChecklist:'+ Listeneintrag'},
@@ -891,7 +957,10 @@ i18n.de={
 /* ===== 法语 ===== */
 i18n.fr={
   brand:'Manifesteur de Rêves',
-  menu:{home:'🏠 Accueil',kybalion:'📖 Lois cosmiques',focus:'🎯 Centre de manifestation actuel',team:'👥 Mon super équipe',jinzhu:'💰 Demandes',dashi:'🤖 Super SI',sicase:'✨ Scènes de succès SI',hero:'⭐ Élites',qgen:'📋 Enquêtes',diagnosis:'🔎 Diagnostic',inbox:'⚡ Pulse',coop:'🤝 Coop',categories:'🗂 Catégories',coopList:'🏢 Centre de coop',users:'👤 Utilisateurs'},
+  menu:{home:'🏠 Accueil',kybalion:'📖 Lois cosmiques',focus:'🎯 Centre de manifestation actuel',team:'👥 Mon super équipe',jinzhu:'💰 Demandes',dashi:'🤖 Super SI',sicase:'✨ Scènes de succès SI',hero:'⭐ Élites',qgen:'📋 Enquêtes',diagnosis:'🔎 Diagnostic',inbox:'⚡ Pulse',coop:'🤝 Coop',categories:'🗂 Catégories',coopList:'🏢 Centre de coop',users:'👤 Utilisateurs',worldOpp:'🌍 Opportunités terrestres',heavenOpp:'☁️ Opportunités célestes',beyondFairy:'✨ Au-delà de l’ordinaire'},
+  worldOpp:{title:'🌍 Opportunités terrestres',b0:'Block Storm – Gestion des risques',b1:'Développer le crowdsourcing Hummingbird',b2:'Développer la formation ciblée',b3:'Développer l’Alliance d’échange',b4:'Capturer le trafic DY',b5:'Créer un revenu via les petits boulots'},
+  heavenOpp:{title:'☁️ Opportunités célestes',b0:'S’ancrer au Créateur Source',b1:'S’entourer des puissants – Make it Easy',b2:'Guider les personnes vers l’élévation',b3:'Vision – Objectifs – Budget – Plan – Moyens',b4:'Longévité – Cartes, élixir et pièces',b5:'FE – Livres, cartes, équipe et communauté'},
+  beyondFairy:{title:'✨ Au-delà de l’ordinaire',b0:'Cartes Kybalion',b1:'Comment les forces obscures ont dominé la Terre',b2:'Bible Q',b3:'Terre 5D',b4:'Coupe d’immortalité',b5:'Coupe d’énergie libre'},
   home:{siTools:'Outils SI',allCats:'Toutes les catégories'},
   kyb:{footnote:'Lois cosmiques : <a href="http://www.kybalion.org/" target="_blank" rel="noopener">www.kybalion.org</a>',tip1:'1. Les lois cosmiques guident la direction',tip2:'2. Super SI automatisation à coût zéro',tip3:'3. Questionnaires de diagnostic trouvent les problèmes',tip4:'4. Assemblage auto d’équipes d’élite',tip5:'5. Livrer les clients aux entreprises'},
   btn:{login:'Connexion',register:'S’inscrire',logout:'Déconnexion',submit:'Envoyer',send:'Envoyer',save:'Enregistrer',cancel:'Annuler',edit:'Modifier',del:'Supprimer',visit:'Visiter',createTeam:'+ Créer une équipe',postDemand:'+ Demande',postTool:'+ Outil',postHero:'+ Élite',postCase:'+ Scène',newSurvey:'+ Enquête',addMajor:'+ Catégorie',viewAllTeams:'Toutes les équipes',preview:'Aperçu',publish:'Publier',addSection:'+ Section',addQuestion:'+ Question',reply:'Répondre',findClient:'Trouver un client',addLink:'+ Lien',viewDetail:'Détails',sendToTeams:'Envoyer à toutes les équipes',pullToTeam:'Ajouter à l’équipe',bundle:'Pack complet',superBundle:'Super pack',pulse:'Pulse',join:'Rejoindre',disband:'Dissoudre',setFocus:'Définir comme focus',ok:'OK',addPain:'+ Ajouter',verify:'Vérifier',addSkill:'+ Compétence',copyFrom:'Copier d’autrui',addPiece:'+ Pièce',addChecklist:'+ Élément'},
@@ -918,7 +987,10 @@ i18n.fr={
 /* ===== 俄语 ===== */
 i18n.ru={
   brand:'Манифестор мечты',
-  menu:{home:'🏠 Главная',kybalion:'📖 Космические законы',focus:'🎯 Текущий центр манифестации',team:'👥 Моя супер-команда',jinzhu:'💰 Запросы',dashi:'🤖 Супер SI',sicase:'✨ Сцены успеха SI',hero:'⭐ Элита',qgen:'📋 Опросы',diagnosis:'🔎 Диагностика',inbox:'⚡ Пульс',coop:'🤝 Сотрудничество',categories:'🗂 Категории',coopList:'🏢 Центр сотрудничества',users:'👤 Пользователи'},
+  menu:{home:'🏠 Главная',kybalion:'📖 Космические законы',focus:'🎯 Текущий центр манифестации',team:'👥 Моя супер-команда',jinzhu:'💰 Запросы',dashi:'🤖 Супер SI',sicase:'✨ Сцены успеха SI',hero:'⭐ Элита',qgen:'📋 Опросы',diagnosis:'🔎 Диагностика',inbox:'⚡ Пульс',coop:'🤝 Сотрудничество',categories:'🗂 Категории',coopList:'🏢 Центр сотрудничества',users:'👤 Пользователи',worldOpp:'🌍 Земные возможности',heavenOpp:'☁️ Небесные возможности',beyondFairy:'✨ За пределами обычного'},
+  worldOpp:{title:'🌍 Земные возможности',b0:'Block Storm – управление рисками',b1:'Развивать краудсорсинг Hummingbird',b2:'Развивать точное обучение',b3:'Развивать Альянс обмена',b4:'Привлекать трафик DY',b5:'Создать денежный поток подработок'},
+  heavenOpp:{title:'☁️ Небесные возможности',b0:'Настроиться на Творца-Источник',b1:'Быть рядом с сильными – Make it Easy',b2:'Помогать людям возвышаться',b3:'Образ – цель – бюджет – план – средства',b4:'Долголетие – карты, эликсир и монеты',b5:'FE – книги, карты, команда и сообщество'},
+  beyondFairy:{title:'✨ За пределами обычного',b0:'Карты Kybalion',b1:'Как тёмные силы захватили Землю',b2:'Q-Библия',b3:'Земля 5D',b4:'Чаша бессмертия',b5:'Чаша свободной энергии'},
   home:{siTools:'Инструменты SI',allCats:'Все категории'},
   kyb:{footnote:'Космические законы: <a href="http://www.kybalion.org/" target="_blank" rel="noopener">www.kybalion.org</a>',tip1:'1. Космические законы задают направление',tip2:'2. Супер SI автоматизация без затрат',tip3:'3. Диагностические опросы находят проблемы',tip4:'4. Автосборка суперкоманд элиты',tip5:'5. Доставка клиентов в объятия бизнеса'},
   btn:{login:'Вход',register:'Регистрация',logout:'Выход',submit:'Отправить',send:'Отправить',save:'Сохранить',cancel:'Отмена',edit:'Изменить',del:'Удалить',visit:'Открыть',createTeam:'+ Создать команду',postDemand:'+ Запрос',postTool:'+ Инструмент',postHero:'+ Элита',postCase:'+ Сцена',newSurvey:'+ Опрос',addMajor:'+ Категория',viewAllTeams:'Все команды',preview:'Просмотр',publish:'Опубликовать',addSection:'+ Раздел',addQuestion:'+ Вопрос',reply:'Ответить',findClient:'Найти клиента',addLink:'+ Ссылка',viewDetail:'Подробнее',sendToTeams:'Отправить всем командам',pullToTeam:'В команду',bundle:'Полный пакет',superBundle:'Супер-пакет',pulse:'Пульс',join:'Вступить',disband:'Распустить',setFocus:'Сделать текущим',ok:'OK',addPain:'+ Добавить',verify:'Проверить',addSkill:'+ Навык',copyFrom:'Копировать у других',addPiece:'+ Часть',addChecklist:'+ Пункт'},
@@ -945,7 +1017,10 @@ i18n.ru={
 /* ===== 日语 ===== */
 i18n.ja={
   brand:'夢実現装置',
-  menu:{home:'🏠 ホーム',kybalion:'📖 宇宙法則',focus:'🎯 現在の顕現センター',team:'👥 マイスーパーチーム',jinzhu:'💰 金主需要',dashi:'🤖 スーパーSI',sicase:'✨ SI成功シーン',hero:'⭐ エリート',qgen:'📋 アンケート',diagnosis:'🔎 診断',inbox:'⚡ パルス',coop:'🤝 協力',categories:'🗂 カテゴリ',coopList:'🏢 協力センター',users:'👤 ユーザー'},
+  menu:{home:'🏠 ホーム',kybalion:'📖 宇宙法則',focus:'🎯 現在の顕現センター',team:'👥 マイスーパーチーム',jinzhu:'💰 金主需要',dashi:'🤖 スーパーSI',sicase:'✨ SI成功シーン',hero:'⭐ エリート',qgen:'📋 アンケート',diagnosis:'🔎 診断',inbox:'⚡ パルス',coop:'🤝 協力',categories:'🗂 カテゴリ',coopList:'🏢 協力センター',users:'👤 ユーザー',worldOpp:'🌍 天下のビジネス機会',heavenOpp:'☁️ 天上のビジネス機会',beyondFairy:'✨ 天外飛仙'},
+  worldOpp:{title:'🌍 天下のビジネス機会',b0:'Block Storm – リスク管理',b1:'Hummingbirdクラウドソーシングを育てる',b2:'精密な教育事業を育てる',b3:'交換アライアンスを育てる',b4:'DY集客を獲得する',b5:'ギグ収入の流れを作る'},
+  heavenOpp:{title:'☁️ 天上のビジネス機会',b0:'源の創造主に意識を合わせる',b1:'偉大な力を持つ者と共に – Make it Easy',b2:'人々を悟りへ導く',b3:'心像 – 目標 – 予算 – 計画 – 手段',b4:'長寿 – カード、神薬、コイン',b5:'FE – 本、カード、チーム、コミュニティ'},
+  beyondFairy:{title:'✨ 天外飛仙',b0:'キバリオンカード',b1:'闇の勢力が地球を支配した方法',b2:'Q聖書',b3:'5D地球',b4:'永生の聖杯',b5:'自由エネルギーの聖杯'},
   home:{siTools:'SIツール',allCats:'すべての大分類'},
   kyb:{footnote:'宇宙法則：<a href="http://www.kybalion.org/" target="_blank" rel="noopener">www.kybalion.org</a>',tip1:'1. 宇宙法則が方向を示す',tip2:'2. スーパーSIゼロコスト自動化実行',tip3:'3. 診断アンケートで問題を特定',tip4:'4. スーパーエリートチームを自動編成',tip5:'5. 顧客を企業の懐へ自動送客'},
   btn:{login:'ログイン',register:'登録',logout:'ログアウト',submit:'送信',send:'送信',save:'保存',cancel:'キャンセル',edit:'編集',del:'削除',visit:'訪問',createTeam:'+ チーム作成',postDemand:'+ 需要を投稿',postTool:'+ ツール',postHero:'+ エリート',postCase:'+ シーン',newSurvey:'+ アンケート',addMajor:'+ 大分類',viewAllTeams:'全チーム',preview:'プレビュー',publish:'公開',addSection:'+ セクション',addQuestion:'+ 質問',reply:'返信',findClient:'金主を探す',addLink:'+ リンク',viewDetail:'詳細',sendToTeams:'全チームに送信',pullToTeam:'チームに入れる',bundle:'全家桶',superBundle:'スーパー全家桶',pulse:'パルス',join:'参加',disband:'解散',setFocus:'現在の顕現に設定',ok:'OK',addPain:'+ 追加',verify:'検証',addSkill:'+ スキル',copyFrom:'他からコピー',addPiece:'+ パズル',addChecklist:'+ リスト項目'},
@@ -972,7 +1047,10 @@ i18n.ja={
 /* ===== 阿拉伯语 ===== */
 i18n.ar={
   brand:'مُظهّر الأحلام',
-  menu:{home:'🏠 الرئيسية',kybalion:'📖 القوانين الكونية',focus:'🎯 مركز التجلي الحالي',team:'👥 فريقي الخارق',jinzhu:'💰 مركز طلبات العملاء',dashi:'🤖 مركز الذكاء الفائق',sicase:'✨ مشاهد نجاح SI',hero:'⭐ مركز النخبة',qgen:'📋 مركز الاستبيانات',diagnosis:'🔎 مركز التشخيص',inbox:'⚡ مركز النبض',coop:'🤝 التعاون التجاري',categories:'🗂 التصنيفات',coopList:'🏢 مركز التعاون',users:'👤 إدارة المستخدمين'},
+  menu:{home:'🏠 الرئيسية',kybalion:'📖 القوانين الكونية',focus:'🎯 مركز التجلي الحالي',team:'👥 فريقي الخارق',jinzhu:'💰 مركز طلبات العملاء',dashi:'🤖 مركز الذكاء الفائق',sicase:'✨ مشاهد نجاح SI',hero:'⭐ مركز النخبة',qgen:'📋 مركز الاستبيانات',diagnosis:'🔎 مركز التشخيص',inbox:'⚡ مركز النبض',coop:'🤝 التعاون التجاري',categories:'🗂 التصنيفات',coopList:'🏢 مركز التعاون',users:'👤 إدارة المستخدمين',worldOpp:'🌍 فرص الأعمال في العالم',heavenOpp:'☁️ الفرص السماوية',beyondFairy:'✨ ما وراء المألوف'},
+  worldOpp:{title:'🌍 فرص الأعمال في العالم',b0:'Block Storm – إدارة المخاطر',b1:'تطوير التعهيد الجماعي Hummingbird',b2:'تطوير التعليم الدقيق',b3:'تطوير تحالف التبادل',b4:'جذب العملاء عبر DY',b5:'بناء دخل من الأعمال المرنة'},
+  heavenOpp:{title:'☁️ الفرص السماوية',b0:'الاتصال بالخالق المصدر',b1:'العمل مع أصحاب القوة – Make it Easy',b2:'إرشاد الناس إلى الارتقاء',b3:'الرؤية – الأهداف – الميزانية – الخطة – الوسائل',b4:'طول العمر – بطاقات وإكسير وعملات',b5:'FE – كتب وبطاقات وفريق ومجتمع'},
+  beyondFairy:{title:'✨ ما وراء المألوف',b0:'بطاقات Kybalion',b1:'كيف سيطرت القوى المظلمة على الأرض',b2:'إنجيل Q',b3:'الأرض 5D',b4:'كأس الخلود',b5:'كأس الطاقة الحرة'},
   home:{siTools:'أدوات الذكاء الفائق',allCats:'جميع التصنيفات'},
   kyb:{footnote:'القوانين الكونية: <a href="http://www.kybalion.org/" target="_blank" rel="noopener">www.kybalion.org</a>',tip1:'1. القوانين الكونية توجه الاتجاه',tip2:'2. تنفيذ آلي للذكاء الفائق بدون تكلفة',tip3:'3. استبيانات التشخيص تكشف المشكلات',tip4:'4. تجميع تلقائي لفرق النخبة',tip5:'5. إيصال العملاء إلى أحضان الشركات'},
   btn:{login:'تسجيل الدخول',register:'تسجيل',logout:'خروج',submit:'إرسال',send:'إرسال',save:'حفظ',cancel:'إلغاء',edit:'تعديل',del:'حذف',visit:'زيارة',createTeam:'+ إنشاء فريق',postDemand:'+ نشر طلب',postTool:'+ نشر أداة',postHero:'+ نشر نخبة',postCase:'+ نشر مشهد',newSurvey:'+ استبيان جديد',addMajor:'+ تصنيف رئيسي',viewAllTeams:'كل الفرق',preview:'معاينة',publish:'نشر',addSection:'+ قسم',addQuestion:'+ سؤال',reply:'رد',findClient:'البحث عن عميل',addLink:'+ رابط',viewDetail:'التفاصيل',sendToTeams:'إرسال إلى كل الفرق',pullToTeam:'إدخال إلى الفريق',bundle:'الحزمة الكاملة',superBundle:'الحزمة الفائقة',pulse:'نبض',join:'انضمام',disband:'حل',setFocus:'تعيين كتجلي حالي',ok:'موافق',addPain:'+ إضافة',verify:'تحقق',addSkill:'+ مهارة',copyFrom:'نسخ من الآخرين',addPiece:'+ قطعة',addChecklist:'+ عنصر قائمة'},
@@ -4001,6 +4079,134 @@ async function deleteCategory(id){if(!confirm(t('tip.deleteConfirm')))return;awa
 function renderAll(){try{renderArsenal()}catch(e){console.warn(e)}renderHome();renderJinZhu();renderDaShi();renderHero();renderTeam();renderFocus();renderSiCase();}
 document.querySelectorAll('.menu-item').forEach(el=>{el.addEventListener('click',()=>{const v=el.dataset.view;if(v)switchView(v);});});
 (function init(){const sel=document.getElementById('langSelect');if(sel)sel.value=currentLang;setLanguage(currentLang);renderUserArea();updateButtons();updateAdminMenus();switchView('home');})();
+
+/* Opportunity-center planning pages: robust image upload for all 18 planning buttons. */
+const opportunityUiText = {
+ zh:{back:'← 返回按钮列表',upload:'上传 / 更换图片',remove:'移除图片',empty:'上传一张图片，放在页面中央，作为这个项目的思考参考。',hint:'图片保存在当前浏览器中，不会上传到 Supabase。',saved:'图片已保存到当前浏览器。',failed:'图片保存失败，请换一张较小的图片再试。',bad:'请选择有效的图片文件。'},
+ en:{back:'← Back to buttons',upload:'Upload / Replace Image',remove:'Remove Image',empty:'Upload an image to display it in the center as a visual planning reference.',hint:'Images are saved in this browser and are not uploaded to Supabase.',saved:'Image saved in this browser.',failed:'Could not save image. Please try a smaller image.',bad:'Please select a valid image file.'},
+ de:{back:'← Zurück zu den Schaltflächen',upload:'Bild hochladen / ersetzen',remove:'Bild entfernen',empty:'Laden Sie ein Bild als visuelle Planungshilfe in der Mitte hoch.',hint:'Bilder werden in diesem Browser gespeichert und nicht zu Supabase hochgeladen.',saved:'Bild in diesem Browser gespeichert.',failed:'Bild konnte nicht gespeichert werden. Bitte ein kleineres Bild versuchen.',bad:'Bitte wählen Sie eine gültige Bilddatei.'},
+ fr:{back:'← Retour aux boutons',upload:'Téléverser / remplacer l’image',remove:'Supprimer l’image',empty:'Ajoutez une image au centre comme référence visuelle pour votre réflexion.',hint:'Les images sont enregistrées dans ce navigateur et ne sont pas envoyées à Supabase.',saved:'Image enregistrée dans ce navigateur.',failed:'Échec de l’enregistrement. Essayez une image plus petite.',bad:'Veuillez sélectionner un fichier image valide.'},
+ ru:{back:'← Назад к кнопкам',upload:'Загрузить / заменить изображение',remove:'Удалить изображение',empty:'Загрузите изображение для отображения по центру в качестве визуального ориентира.',hint:'Изображения хранятся в этом браузере и не отправляются в Supabase.',saved:'Изображение сохранено в этом браузере.',failed:'Не удалось сохранить изображение. Попробуйте файл меньшего размера.',bad:'Выберите корректный файл изображения.'},
+ ja:{back:'← ボタン一覧に戻る',upload:'画像をアップロード / 変更',remove:'画像を削除',empty:'考えるための参考画像をアップロードすると、ページ中央に表示されます。',hint:'画像はこのブラウザーに保存され、Supabaseには送信されません。',saved:'画像をこのブラウザーに保存しました。',failed:'画像を保存できません。より小さい画像をお試しください。',bad:'有効な画像ファイルを選択してください。'},
+ ar:{back:'العودة إلى الأزرار ←',upload:'رفع / استبدال الصورة',remove:'إزالة الصورة',empty:'ارفع صورة لعرضها في منتصف الصفحة كمرجع بصري للتخطيط.',hint:'تُحفظ الصور في هذا المتصفح ولا تُرفع إلى Supabase.',saved:'تم حفظ الصورة في هذا المتصفح.',failed:'تعذر حفظ الصورة. جرّب صورة أصغر.',bad:'يرجى اختيار ملف صورة صالح.'}
+};
+const opportunityLabels = {
+ worldOpp:['Block Storm-风控','做好蜂鸟众包','做好精准教培','做好兑换联盟','做好DY截流','做好零工现金流'],
+ heavenOpp:['锚定源头造物主','与大能者为伍-Make it Easy','渡人成仙','心像-目标-预算-计划-手段','长寿-卡牌、神药和金币','FE-书、卡牌、团队和社群'],
+ beyondFairy:['Kybalion卡牌','黑暗力量霸占地球的方法','Q圣经','5D地球','永生圣杯','自由能源圣杯']
+};
+function opportunityLang(){
+ const l=String(window.currentLang||'zh').toLowerCase();
+ if(opportunityUiText[l])return l;
+ for(const k of Object.keys(opportunityUiText)){if(l.startsWith(k))return k;}
+ return 'zh';
+}
+function opportunityText(){return opportunityUiText[opportunityLang()];}
+function opportunityViewId(group){
+ const ids={worldOpp:'world-opportunities',heavenOpp:'heaven-opportunities',beyondFairy:'beyond-fairy'};
+ return ids[group]||'';
+}
+function opportunityPanelId(group){
+ const ids={worldOpp:'worldOpp-subpage',heavenOpp:'heavenOpp-subpage',beyondFairy:'beyondFairy-subpage'};
+ return ids[group]||'';
+}
+function opportunityKey(group,index){return 'planning-image:'+group+':'+Number(index);}
+const opportunityDbPromise=new Promise(resolve=>{
+ try{
+  if(!window.indexedDB){resolve(null);return;}
+  const req=window.indexedDB.open('DreamManifestationOpportunityImages',1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('images'))db.createObjectStore('images');};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>resolve(null);
+  req.onblocked=()=>resolve(null);
+ }catch(e){resolve(null);}
+});
+function escapeOpportunityHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function opportunityGet(key){
+ const db=await opportunityDbPromise;if(!db)return null;
+ return new Promise(resolve=>{
+  try{const tx=db.transaction('images','readonly'),r=tx.objectStore('images').get(key);
+   r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null);
+  }catch(e){resolve(null);}
+ });
+}
+async function opportunityPut(key,value){
+ const db=await opportunityDbPromise;if(!db)throw new Error('IndexedDB unavailable');
+ return new Promise((resolve,reject)=>{
+  try{const tx=db.transaction('images','readwrite');tx.objectStore('images').put(value,key);
+   tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error('write failed'));tx.onabort=()=>reject(tx.error||new Error('write aborted'));
+  }catch(e){reject(e);}
+ });
+}
+async function opportunityDelete(key){
+ const db=await opportunityDbPromise;if(!db)return;
+ return new Promise(resolve=>{
+  try{const tx=db.transaction('images','readwrite');tx.objectStore('images').delete(key);tx.oncomplete=resolve;tx.onerror=resolve;tx.onabort=resolve;}
+  catch(e){resolve();}
+ });
+}
+function opportunityRenderImage(stage,data,label){
+ if(!stage)return;
+ stage.replaceChildren();
+ const img=document.createElement('img');
+ img.alt=label||'Planning image';img.src=data;
+ stage.appendChild(img);
+}
+function opportunityRenderPlaceholder(stage){
+ if(!stage)return;
+ const t=opportunityText();
+ stage.innerHTML=`<div class="opportunity-image-placeholder"><span class="big">🖼️</span>${escapeOpportunityHtml(t.empty)}</div>`;
+}
+async function openOpportunityPage(group,index){
+ try{
+  index=Number(index);
+  if(!opportunityLabels[group]||!Number.isInteger(index)||index<0||index>=6)return;
+  const viewId=opportunityViewId(group),panelId=opportunityPanelId(group);
+  const view=document.getElementById('view-'+viewId);
+  const panel=document.getElementById(panelId);
+  if(!view||!panel){console.error('Opportunity page container missing:',group);return;}
+  const row=view.querySelector('.opportunity-buttons');
+  if(!row)return;
+  const t=opportunityText(),label=opportunityLabels[group][index];
+  row.hidden=true;panel.hidden=false;
+  const inputId=`opportunity-image-input-${group}-${index}`;
+  panel.innerHTML=`<div class="opportunity-subhead"><div><button type="button" class="opportunity-back" data-op-action="back">${t.back}</button><h3 style="margin-top:12px">${escapeOpportunityHtml(label)}</h3></div><div class="opportunity-image-tools"><label for="${inputId}">${t.upload}</label><input id="${inputId}" type="file" accept="image/*" hidden><button type="button" data-op-action="remove">${t.remove}</button></div></div><div class="opportunity-image-stage" id="opportunity-image-stage-${group}"><div class="opportunity-image-placeholder"><span class="big">🖼️</span>${escapeOpportunityHtml(t.empty)}</div></div><div class="opportunity-image-note">${escapeOpportunityHtml(t.hint)}</div>`;
+  const stage=document.getElementById(`opportunity-image-stage-${group}`);
+  const input=document.getElementById(inputId);
+  panel.querySelector('[data-op-action="back"]').addEventListener('click',()=>closeOpportunityPage(group));
+  panel.querySelector('[data-op-action="remove"]').addEventListener('click',()=>removeOpportunityImage(group,index));
+  input.addEventListener('change',event=>handleOpportunityImage(event,group,index));
+  const saved=await opportunityGet(opportunityKey(group,index));
+  if(saved)opportunityRenderImage(stage,saved,label);else opportunityRenderPlaceholder(stage);
+ }catch(err){console.error('openOpportunityPage failed',err);alert(opportunityText().failed);}
+}
+function closeOpportunityPage(group){
+ const view=document.getElementById('view-'+opportunityViewId(group));if(!view)return;
+ const row=view.querySelector('.opportunity-buttons'),panel=document.getElementById(opportunityPanelId(group));
+ if(row)row.hidden=false;
+ if(panel){panel.hidden=true;panel.innerHTML='';}
+}
+async function handleOpportunityImage(event,group,index){
+ const input=event.target,file=input&&input.files&&input.files[0];if(!file)return;
+ const t=opportunityText();
+ if(!file.type||!file.type.startsWith('image/')){alert(t.bad);input.value='';return;}
+ try{
+  const data=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(reader.error||new Error('read failed'));reader.readAsDataURL(file);
+  });
+  if(!data.startsWith('data:image/'))throw new Error('invalid image data');
+  await opportunityPut(opportunityKey(group,index),data);
+  const stage=document.getElementById(`opportunity-image-stage-${group}`);
+  opportunityRenderImage(stage,data,opportunityLabels[group]?.[index]||'Planning image');
+  alert(t.saved);
+ }catch(err){console.error('handleOpportunityImage failed',err);alert(t.failed);}
+ finally{if(input)input.value='';}
+}
+async function removeOpportunityImage(group,index){
+ await opportunityDelete(opportunityKey(group,index));
+ const stage=document.getElementById(`opportunity-image-stage-${group}`);
+ opportunityRenderPlaceholder(stage);
+}
 </script>
 </body>
 </html>
